@@ -5,742 +5,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Editor Surat Lamaran - Fokus Jasa Mitra</title>
 <style>
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-         background: #eef2f7; margin: 0; padding: 20px; color: #1f2937; }
-  .app { max-width: 1100px; margin: 0 auto; }
-  h1 { font-size: 1.35rem; text-align: center; margin-bottom: 16px; color: #1e3a5f; }
-  .panel { background: #fff; border-radius: 12px; padding: 16px 20px;
-           box-shadow: 0 3px 14px rgba(0,0,0,.08); margin-bottom: 16px; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
-  input[type="text"] { flex: 1; min-width: 180px; padding: 10px 14px; border: 1px solid #cbd5e1;
-                       border-radius: 8px; font-size: .95rem; outline: none; transition: .2s; }
-  input[type="text"]:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
-  button { padding: 10px 16px; border: none; border-radius: 8px; font-weight: 600;
-           cursor: pointer; transition: .2s; font-size: .9rem; white-space: nowrap;
-           display: inline-flex; align-items: center; gap: 6px; }
-  button:disabled { opacity: .55; cursor: not-allowed; }
-  button svg { flex-shrink: 0; }
-  .btn-search { background: #3b82f6; color: #fff; }
-  .btn-search:hover:not(:disabled) { background: #2563eb; }
-  .btn-replace { background: #10b981; color: #fff; display: none; }
-  .btn-replace:hover:not(:disabled) { background: #059669; }
-  .btn-select { background: #8b5cf6; color: #fff; display: none; }
-  .btn-select:hover:not(:disabled) { background: #7c3aed; }
-  .btn-docx { background: #0ea5e9; color: #fff; }
-  .btn-docx:hover:not(:disabled) { background: #0284c7; }
-  .btn-pdf { background: #f59e0b; color: #fff; }
-  .btn-pdf:hover:not(:disabled) { background: #d97706; }
-  .status { font-size: .88rem; color: #64748b; min-height: 20px; padding: 6px 0;
-            word-break: break-word; }
-  .status strong { color: #1e3a5f; }
-  .status.error { color: #dc2626; font-weight: 600; }
-  .status.success { color: #16a34a; font-weight: 600; }
-  .status.info { color: #2563eb; }
-
-  #preview { background: #dbeafe; border-radius: 12px; padding: 24px;
-             overflow-x: auto; display: flex; justify-content: center; }
-  .letter-page {
-    width: 21cm; min-height: 29.7cm; padding: 2.54cm; background: #fff;
-    font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5;
-    color: #000; box-shadow: 0 6px 20px rgba(0,0,0,.12);
-  }
-  .letter-page p { margin: 0 0 6pt 0; text-align: left; }
-  .letter-page p[data-align="justify"] { text-align: justify; }
-  .letter-page p.spaced { margin-bottom: 12pt; }
-  .letter-page p.big-spaced { margin-bottom: 18pt; }
-  .personal-table { width: 100%; border-collapse: collapse; margin: 0 0 12pt 0; }
-  .personal-table td { padding: 0; vertical-align: top; font-family: inherit;
-                       font-size: inherit; line-height: 1.5; }
-  .personal-table .col-label { width: 34%; }
-  .personal-table .col-colon { width: 2%; }
-  .personal-table .col-value { width: 64%; }
-  .letter-list { margin: 0 0 12pt 0; padding-left: 28pt; }
-  .letter-list li { margin-bottom: 0; line-height: 1.5; }
-  mark.search-match { background: #fff176; padding: 0 1px; border-radius: 2px;
-                       cursor: pointer; transition: background .12s; }
-  mark.search-match:hover { background: #ffe082; }
-  mark.search-match.selected { background: #ff8a65; box-shadow: 0 0 0 2px #e64a19; }
-  @media (max-width: 900px) { .letter-page { width: 100%; padding: 1.5cm 1cm; } }
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#eef2f7;margin:0;padding:20px;color:#1f2937}
+.app{max-width:1100px;margin:0 auto}
+h1{font-size:1.35rem;text-align:center;margin-bottom:16px;color:#1e3a5f}
+.panel{background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 3px 14px rgba(0,0,0,.08);margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+input[type=text]{flex:1;min-width:180px;padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:.95rem;outline:none;transition:.2s}
+input[type=text]:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+button{padding:10px 16px;border:none;border-radius:8px;font-weight:600;cursor:pointer;transition:.2s;font-size:.9rem;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+button:disabled{opacity:.55;cursor:not-allowed}
+button svg{flex-shrink:0}
+.btn-search{background:#3b82f6;color:#fff}
+.btn-search:hover:not(:disabled){background:#2563eb}
+.btn-replace{background:#10b981;color:#fff;display:none}
+.btn-replace:hover:not(:disabled){background:#059669}
+.btn-select{background:#8b5cf6;color:#fff;display:none}
+.btn-select:hover:not(:disabled){background:#7c3aed}
+.btn-docx{background:#0ea5e9;color:#fff}
+.btn-docx:hover:not(:disabled){background:#0284c7}
+.btn-pdf{background:#f59e0b;color:#fff}
+.btn-pdf:hover:not(:disabled){background:#d97706}
+.status{font-size:.88rem;color:#64748b;min-height:20px;padding:6px 0;word-break:break-word}
+.status strong{color:#1e3a5f}
+.status.error{color:#dc2626;font-weight:600}
+.status.success{color:#16a34a;font-weight:600}
+.status.info{color:#2563eb}
+#preview{background:#dbeafe;border-radius:12px;padding:24px;overflow-x:auto;display:flex;justify-content:center}
+.letter-page{width:21cm;min-height:29.7cm;padding:2.54cm;background:#fff;font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.5;color:#000;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.letter-page p{margin:0 0 6pt 0;text-align:left}
+.letter-page p[data-align=justify]{text-align:justify}
+.letter-page p.spaced{margin-bottom:12pt}
+.letter-page p.big-spaced{margin-bottom:18pt}
+.personal-table{width:100%;border-collapse:collapse;margin:0 0 12pt 0;table-layout:fixed}
+.personal-table td{padding:0;vertical-align:top;font-family:inherit;font-size:inherit;line-height:1.5;border:0}
+.personal-table .col-label{width:33.2%}
+.personal-table .col-colon{width:2.8%}
+.personal-table .col-value{width:64%}
+.letter-list{margin:0 0 12pt 0;padding-left:28pt}
+.letter-list li{margin-bottom:0;line-height:1.5}
+mark.search-match{background:#fff176;padding:0 1px;border-radius:2px;cursor:pointer;transition:background .12s}
+mark.search-match:hover{background:#ffe082}
+mark.search-match.selected{background:#ff8a65;box-shadow:0 0 0 2px #e64a19}
+@media(max-width:900px){.letter-page{width:100%;padding:1.5cm 1cm}}
 </style>
 </head>
 <body>
 <div class="app">
-  <h1>Editor Surat Lamaran - PT. Fokus Jasa Mitra</h1>
-
-  <div class="panel">
-    <div class="row">
-      <input type="text" id="searchInput" placeholder="Cari kata... (contoh: saya)" />
-      <button class="btn-search" id="btnSearch" type="button">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        Cari
-      </button>
-      <input type="text" id="replaceInput" placeholder="Ganti dengan..." style="display:none;" />
-      <button class="btn-replace" id="btnReplace" type="button">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-        Ganti Terpilih
-      </button>
-      <button class="btn-select" id="btnSelectAll" type="button">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg>
-        Pilih Semua
-      </button>
-    </div>
-    <div class="row">
-      <button class="btn-docx" id="btnDownloadDocx" type="button">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-        Download DOCX
-      </button>
-      <button class="btn-pdf" id="btnDownloadPdf" type="button">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-        Download PDF
-      </button>
-    </div>
-    <div class="status info" id="status">Memuat template...</div>
-  </div>
-
-  <div id="preview"></div>
+<h1>Editor Surat Lamaran - PT. Fokus Jasa Mitra</h1>
+<div class="panel">
+<div class="row">
+<input type="text" id="searchInput" placeholder="Cari kata... (contoh: saya)">
+<button class="btn-search" id="btnSearch" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Cari</button>
+<input type="text" id="replaceInput" placeholder="Ganti dengan..." style="display:none">
+<button class="btn-replace" id="btnReplace" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Ganti Terpilih</button>
+<button class="btn-select" id="btnSelectAll" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg>Pilih Semua</button>
 </div>
-
+<div class="row">
+<button class="btn-docx" id="btnDownloadDocx" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download DOCX</button>
+<button class="btn-pdf" id="btnDownloadPdf" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download PDF</button>
+</div>
+<div class="status info" id="status">Memuat template...</div>
+</div>
+<div id="preview"></div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
-
 <script>
-/* =====================================================================
-   KONFIGURASI
-   ===================================================================== */
-const letterConfig = {
-  font: "Times New Roman",
-  fontSizePt: 12,
-  lineSpacing: 1.5,
-  marginCm: 2.54,
-};
-
-/* iLovePDF public key (aman untuk client-side; secret key TIDAK dipakai) */
-const ILOVEPDF_PUBLIC_KEY = "project_public_8616db7210ee136c75c8a438a6cbeb74_nVXRO12e0a723d6acb02f57bf210b83c5f341";
-
-/* =====================================================================
-   DATA UNIT
-   ===================================================================== */
-const originalUnits = {
-  date:            "Jumat, 30 Januari 2026",
-  subject:         "Perihal : Lamaran Kerja",
-  recipient1:      "Kepada Yth.",
-  recipient2:      "Kepala HRD PT. Fokus Jasa Mitra",
-  recipient3:      "Gresik",
-  salutation:      "Dengan Hormat,",
-  body1:           "Berdasarkan informasi yang saya terima menyatahkan bahwa PT. Fokus Jasa Mitra membuka lowongan pekerjaan, dengan ini bermaksud untuk mengajukan permohonan kehadapan bapak/ibu pimpinan PT. Fokus Jasa Mitra untuk dapat kiranya saya diterima pada perusahaan tersebut.",
-  body2:           "Saya adalah lulusan Polieknik Negeri Malang dan selama menempuh pendidikan saya telah mempelajari dasar keterampilan yang menjadi syarat pekerjaan tersebut, seperti Maintenance kelistrikan. Saya memiliki semangat kerja yang tinggi, disiplin, serta siap belajar dan mengikuti aturan yang berlaku dilingkungan kerja, dan saya memiliki pengalaman kerja menjadi operator selama kurang lebih 8 bulan.",
-  intro:           "Saya yang bertanda tangan dibawah ini :",
-  pd0l: "Nama",                    pd0v: "Rhama Ardian Syahputra",
-  pd1l: "Tempat, Tanggal lahir",   pd1v: "Lamongan, 04 Januari 2004",
-  pd2l: "Jenis kelamin",           pd2v: "Laki-Laki",
-  pd3l: "Pendidikan terakhir",     pd3v: "D3 Teknik Elektro (Politeknik Negeri Malang)",
-  pd4l: "Alamat",                  pd4v: "Banjarmendalan gg sombro no 20 Lamongan",
-  pd5l: "Nomor HP",                pd5v: "08819623829",
-  pd6l: "Email",                   pd6v: "rhamaardian75@gmail.com",
-  attachmentsIntro:"Bersama ini saya lampirkan dokumen persyaratan sebagai berikut :",
-  li0: "Curriculum Vitae (CV)",
-  li1: "Pas foto dan Scan KTP",
-  li2: "Scan Kartu Keluarga",
-  li3: "Scan SKCK",
-  li4: "Scan Ijazah",
-  li5: "Scan Transkrip nilai",
-  li6: "Scan Surat keterangan bebas NAPZA",
-  closing:         "Demikian permohonan ini saya sampaikan atas bantuan dan perhatian bapak/ibu saya ucapkan terima kasih",
-  sigSalutation:   "Hormat Saya,",
-  signature:       "Rhama Ardian Syahputra",
-};
-
-const structure = [
-  { type:"p", unitId:"date",          align:"left",    spaced:true  },
-  { type:"p", unitId:"subject",       align:"left",    spaced:true  },
-  { type:"p", unitId:"recipient1",    align:"left",    spaced:false },
-  { type:"p", unitId:"recipient2",    align:"left",    spaced:false },
-  { type:"p", unitId:"recipient3",    align:"left",    spaced:true  },
-  { type:"p", unitId:"salutation",    align:"left",    spaced:true  },
-  { type:"p", unitId:"body1",         align:"justify", spaced:true  },
-  { type:"p", unitId:"body2",         align:"justify", spaced:true  },
-  { type:"p", unitId:"intro",         align:"left",    spaced:false },
-  { type:"table", rows:[
-      {labelId:"pd0l", valueId:"pd0v"},
-      {labelId:"pd1l", valueId:"pd1v"},
-      {labelId:"pd2l", valueId:"pd2v"},
-      {labelId:"pd3l", valueId:"pd3v"},
-      {labelId:"pd4l", valueId:"pd4v"},
-      {labelId:"pd5l", valueId:"pd5v"},
-      {labelId:"pd6l", valueId:"pd6v"},
-    ], spacedAfter:true },
-  { type:"p", unitId:"attachmentsIntro", align:"left", spaced:false },
-  { type:"list", itemIds:["li0","li1","li2","li3","li4","li5","li6"], spacedAfter:true },
-  { type:"p", unitId:"closing",       align:"justify", spaced:true  },
-  { type:"p", unitId:"sigSalutation", align:"left",    bigSpaced:true },
-  { type:"p", unitId:"signature",     align:"left",    spaced:false },
-];
-
-let units = { ...originalUnits };
-let lastSearchKeyword = null;
-
-/* =====================================================================
-   UTIL
-   ===================================================================== */
-function escapeHtml(s) {
-  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-}
-
-function setStatus(msg, cls) {
-  const el = document.getElementById("status");
-  el.className = "status " + (cls || "info");
-  el.textContent = msg;
-  console.log("[status]", msg);
-}
-
-async function downloadFile(blob, filename) {
-  if (!blob || blob.size === 0) throw new Error("Blob kosong atau tidak valid");
-
-  if (typeof window.showSaveFilePicker === "function") {
-    try {
-      const handle = await window.showSaveFilePicker({ suggestedName: filename });
-      const writable = await handle.createWritable();
-      await writable.write(blob);
-      await writable.close();
-      return "saved";
-    } catch (e) {
-      if (e && e.name === "AbortError") return "cancelled";
-      console.warn("[download] showSaveFilePicker gagal, coba anchor:", e);
-    }
-  }
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.style.display = "none";
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => {
-    try { a.remove(); } catch (e) {}
-    try { URL.revokeObjectURL(url); } catch (e) {}
-  }, 60000);
-  return "triggered";
-}
-
-function getBaseFilename() {
-  const name = (units.signature || "Dokumen").trim()
-    .replace(/[\\/:*?"<>|]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  return "Surat Lamaran - " + (name || "Dokumen");
-}
-
-/* =====================================================================
-   RENDER PREVIEW
-   ===================================================================== */
-function renderPreview() {
-  const container = document.getElementById("preview");
-  container.innerHTML = "";
-  const page = document.createElement("div");
-  page.className = "letter-page";
-
-  structure.forEach(blk => {
-    if (blk.type === "p") {
-      const p = document.createElement("p");
-      p.dataset.align = blk.align;
-      if (blk.spaced) p.classList.add("spaced");
-      if (blk.bigSpaced) p.classList.add("big-spaced");
-      const span = document.createElement("span");
-      span.dataset.unitId = blk.unitId;
-      span.textContent = units[blk.unitId];
-      p.appendChild(span);
-      page.appendChild(p);
-
-    } else if (blk.type === "table") {
-      const table = document.createElement("table");
-      table.className = "personal-table";
-      blk.rows.forEach(r => {
-        const tr = document.createElement("tr");
-        const tdL = document.createElement("td");
-        tdL.className = "col-label";
-        const sL = document.createElement("span");
-        sL.dataset.unitId = r.labelId;
-        sL.textContent = units[r.labelId];
-        tdL.appendChild(sL);
-        const tdC = document.createElement("td");
-        tdC.className = "col-colon";
-        tdC.textContent = ":";
-        const tdV = document.createElement("td");
-        tdV.className = "col-value";
-        const sV = document.createElement("span");
-        sV.dataset.unitId = r.valueId;
-        sV.textContent = units[r.valueId];
-        tdV.appendChild(sV);
-        tr.append(tdL, tdC, tdV);
-        table.appendChild(tr);
-      });
-      page.appendChild(table);
-      if (blk.spacedAfter) {
-        const sp = document.createElement("p");
-        sp.style.margin = "0 0 12pt 0";
-        page.appendChild(sp);
-      }
-
-    } else if (blk.type === "list") {
-      const ol = document.createElement("ol");
-      ol.className = "letter-list";
-      blk.itemIds.forEach(id => {
-        const li = document.createElement("li");
-        const span = document.createElement("span");
-        span.dataset.unitId = id;
-        span.textContent = units[id];
-        li.appendChild(span);
-        ol.appendChild(li);
-      });
-      page.appendChild(ol);
-      if (blk.spacedAfter) {
-        const sp = document.createElement("p");
-        sp.style.margin = "0 0 12pt 0";
-        page.appendChild(sp);
-      }
-    }
-  });
-
-  container.appendChild(page);
-}
-
-/* =====================================================================
-   PENCARIAN
-   ===================================================================== */
-function findAllMatches(text, keyword) {
-  const matches = [];
-  const t = text.toLowerCase();
-  const k = keyword.toLowerCase();
-  let pos = 0;
-  while ((pos = t.indexOf(k, pos)) !== -1) {
-    matches.push({ start: pos, end: pos + keyword.length });
-    pos += keyword.length;
-  }
-  return matches;
-}
-
-function replaceMultipleOccurrences(text, keyword, matchIndices, newText) {
-  const sorted = [...matchIndices].sort((a, b) => b - a);
-  let result = text;
-  for (const idx of sorted) {
-    const ms = findAllMatches(result, keyword);
-    if (idx >= ms.length) continue;
-    const m = ms[idx];
-    result = result.slice(0, m.start) + newText + result.slice(m.end);
-  }
-  return result;
-}
-
-function clearMarks() {
-  document.querySelectorAll("#preview span[data-unit-id]").forEach(span => {
-    if (span.querySelector("mark")) {
-      span.textContent = span.textContent;
-    }
-  });
-}
-
-function performSearch(keyword) {
-  if (!keyword || !keyword.trim()) return 0;
-  lastSearchKeyword = keyword;
-
-  document.querySelectorAll("#preview mark.search-match").forEach(m => {
-    const p = m.parentNode;
-    p.replaceChild(document.createTextNode(m.textContent), m);
-    p.normalize();
-  });
-
-  let total = 0;
-  document.querySelectorAll("#preview span[data-unit-id]").forEach(span => {
-    const uid = span.dataset.unitId;
-    const text = span.textContent;
-    const ms = findAllMatches(text, keyword);
-    if (ms.length === 0) return;
-
-    let html = "";
-    let lastEnd = 0;
-    ms.forEach((m, idx) => {
-      html += escapeHtml(text.slice(lastEnd, m.start));
-      html += '<mark class="search-match" data-unit-id="' + uid +
-              '" data-match-index="' + idx + '">' +
-              escapeHtml(text.slice(m.start, m.end)) + '</mark>';
-      lastEnd = m.end;
-    });
-    html += escapeHtml(text.slice(lastEnd));
-    span.innerHTML = html;
-    total += ms.length;
-  });
-
-  updateSearchUI(total);
-  return total;
-}
-
-function updateSearchUI(count) {
-  const replaceInput = document.getElementById("replaceInput");
-  const btnReplace = document.getElementById("btnReplace");
-  const btnSelectAll = document.getElementById("btnSelectAll");
-
-  if (count > 0) {
-    replaceInput.style.display = "inline-block";
-    btnReplace.style.display = "inline-flex";
-    btnSelectAll.style.display = "inline-flex";
-    setStatus("Ditemukan " + count + ' kemunculan. Klik kata yang di-stabilo untuk memilih, lalu isi pengganti dan klik "Ganti Terpilih".', "info");
-  } else {
-    replaceInput.style.display = "none";
-    btnReplace.style.display = "none";
-    btnSelectAll.style.display = "none";
-    setStatus(lastSearchKeyword
-      ? 'Tidak ditemukan kemunculan "' + lastSearchKeyword + '".'
-      : "", "info");
-  }
-}
-
-/* =====================================================================
-   INTERAKSI SELEKSI
-   ===================================================================== */
-document.getElementById("preview").addEventListener("click", e => {
-  const mark = e.target.closest("mark.search-match");
-  if (!mark) return;
-  mark.classList.toggle("selected");
-  const n = document.querySelectorAll("mark.search-match.selected").length;
-  if (n > 0) {
-    setStatus(n + ' kata dipilih. Masukkan kata pengganti lalu klik "Ganti Terpilih".', "info");
-  }
-});
-
-document.getElementById("btnSelectAll").addEventListener("click", () => {
-  const marks = document.querySelectorAll("mark.search-match");
-  if (marks.length === 0) return;
-  const allSel = [...marks].every(m => m.classList.contains("selected"));
-  marks.forEach(m => m.classList.toggle("selected", !allSel));
-  const btn = document.getElementById("btnSelectAll");
-  const textNode = [...btn.childNodes].find(n => n.nodeType === 3);
-  if (textNode) textNode.textContent = allSel ? " Pilih Semua" : " Batal Pilih";
-  const n = document.querySelectorAll("mark.search-match.selected").length;
-  if (n > 0) setStatus(n + " kata dipilih.", "info");
-});
-
-/* =====================================================================
-   PROSES REPLACE
-   ===================================================================== */
-document.getElementById("btnReplace").addEventListener("click", () => {
-  const newText = document.getElementById("replaceInput").value;
-  if (!newText) { setStatus("Masukkan kata pengganti terlebih dahulu.", "error"); return; }
-  if (!lastSearchKeyword) { setStatus("Lakukan pencarian terlebih dahulu.", "error"); return; }
-
-  const selectedMarks = [...document.querySelectorAll("mark.search-match.selected")];
-  if (selectedMarks.length === 0) {
-    setStatus("Pilih setidaknya satu kata yang di-stabilo.", "error");
-    return;
-  }
-
-  const grouped = {};
-  selectedMarks.forEach(m => {
-    const uid = m.dataset.unitId;
-    const idx = parseInt(m.dataset.matchIndex, 10);
-    (grouped[uid] = grouped[uid] || []).push(idx);
-  });
-
-  Object.entries(grouped).forEach(([uid, indices]) => {
-    units[uid] = replaceMultipleOccurrences(units[uid], lastSearchKeyword, indices, newText);
-  });
-
-  renderPreview();
-  performSearch(lastSearchKeyword);
-});
-
-/* =====================================================================
-   EVENT PENCARIAN
-   ===================================================================== */
-document.getElementById("btnSearch").addEventListener("click", () => {
-  const kw = document.getElementById("searchInput").value.trim();
-  if (!kw) { setStatus("Masukkan kata yang ingin dicari.", "error"); return; }
-  try { performSearch(kw); }
-  catch (err) { console.error("[search] error:", err); setStatus("Error pencarian: " + err.message, "error"); }
-});
-
-document.getElementById("searchInput").addEventListener("keypress", e => {
-  if (e.key === "Enter") { e.preventDefault(); document.getElementById("btnSearch").click(); }
-});
-
-/* =====================================================================
-   GENERATE DOCX
-   ===================================================================== */
-async function generateDocxBlob() {
-  if (typeof window.docx === "undefined") {
-    throw new Error("Library docx belum termuat. Periksa koneksi internet lalu muat ulang halaman.");
-  }
-  const D = window.docx;
-  const { Document, Packer, Paragraph, TextRun, AlignmentType,
-          Table, TableRow, TableCell, WidthType, BorderStyle } = D;
-
-  const F = letterConfig.font;
-  const SZ = letterConfig.fontSizePt * 2;
-  const lineTwips = Math.round(240 * letterConfig.lineSpacing);
-  const marginTwips = Math.round(letterConfig.marginCm * 567);
-
-  const children = [];
-
-  structure.forEach(blk => {
-    if (blk.type === "p") {
-      const align = blk.align === "justify" ? AlignmentType.JUSTIFIED : AlignmentType.LEFT;
-      children.push(new Paragraph({
-        alignment: align,
-        spacing: { after: (blk.spaced || blk.bigSpaced) ? 240 : 120, line: lineTwips },
-        children: [new TextRun({ text: units[blk.unitId], font: F, size: SZ })]
-      }));
-
-    } else if (blk.type === "table") {
-      const rows = blk.rows.map(r => new TableRow({
-        children: [
-          new TableCell({
-            width: { size: 34, type: WidthType.PERCENTAGE },
-            children: [new Paragraph({
-              spacing: { after: 0, line: lineTwips },
-              children: [new TextRun({ text: units[r.labelId], font: F, size: SZ })]
-            })]
-          }),
-          new TableCell({
-            width: { size: 2, type: WidthType.PERCENTAGE },
-            children: [new Paragraph({
-              spacing: { after: 0, line: lineTwips },
-              children: [new TextRun({ text: ":", font: F, size: SZ })]
-            })]
-          }),
-          new TableCell({
-            width: { size: 64, type: WidthType.PERCENTAGE },
-            children: [new Paragraph({
-              spacing: { after: 0, line: lineTwips },
-              children: [new TextRun({ text: units[r.valueId], font: F, size: SZ })]
-            })]
-          }),
-        ]
-      }));
-
-      children.push(new Table({
-        width: { size: 100, type: WidthType.PERCENTAGE },
-        borders: {
-          top:    { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
-          bottom: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
-          left:   { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
-          right:  { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
-          insideHorizontal: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
-          insideVertical:   { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
-        },
-        rows
-      }));
-
-      if (blk.spacedAfter) {
-        children.push(new Paragraph({
-          spacing: { after: 0, line: lineTwips },
-          children: [new TextRun({ text: "", font: F, size: SZ })]
-        }));
-      }
-
-    } else if (blk.type === "list") {
-      blk.itemIds.forEach((id, i) => {
-        children.push(new Paragraph({
-          spacing: { after: 60, line: lineTwips },
-          indent: { left: 720, hanging: 360 },
-          children: [new TextRun({ text: (i + 1) + ".\t" + units[id], font: F, size: SZ })]
-        }));
-      });
-      if (blk.spacedAfter) {
-        children.push(new Paragraph({
-          spacing: { after: 0, line: lineTwips },
-          children: [new TextRun({ text: "", font: F, size: SZ })]
-        }));
-      }
-    }
-  });
-
-  const doc = new Document({
-    styles: { default: { document: { run: { font: F, size: SZ } } } },
-    sections: [{
-      properties: {
-        page: {
-          margin: {
-            top: marginTwips, right: marginTwips,
-            bottom: marginTwips, left: marginTwips
-          }
-        }
-      },
-      children
-    }]
-  });
-
-  try {
-    const blob = await Packer.toBlob(doc);
-    if (blob && blob.size > 0) return blob;
-    throw new Error("Blob kosong dari Packer.toBlob");
-  } catch (e) {
-    console.warn("[docx] Packer.toBlob gagal, coba toBase64String:", e);
-    const b64 = await Packer.toBase64String(doc);
-    const byteString = atob(b64);
-    const arr = new Uint8Array(byteString.length);
-    for (let i = 0; i < byteString.length; i++) arr[i] = byteString.charCodeAt(i);
-    return new Blob([arr], {
-      type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-    });
-  }
-}
-
-/* =====================================================================
-   iLovePDF API - KONVERSI DOCX KE PDF
-   ===================================================================== */
-async function getILovePDFToken() {
-  setStatus("Autentikasi ke iLovePDF...", "info");
-  const res = await fetch("https://api.ilovepdf.com/v1/auth", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ public_key: ILOVEPDF_PUBLIC_KEY })
-  });
-  if (!res.ok) {
-    const txt = await res.text();
-    throw new Error("Autentikasi iLovePDF gagal (" + res.status + "): " + txt);
-  }
-  const data = await res.json();
-  if (!data.token) throw new Error("Token iLovePDF tidak diterima.");
-  return data.token;
-}
-
-async function convertDocxToPdfViaILovePDF(docxBlob, filename) {
-  const token = await getILovePDFToken();
-
-  /* 1. Start task */
-  setStatus("Memulai task konversi...", "info");
-  const startRes = await fetch("https://api.ilovepdf.com/v1/start/officepdf", {
-    headers: { "Authorization": "Bearer " + token }
-  });
-  if (!startRes.ok) {
-    const txt = await startRes.text();
-    throw new Error("Start task gagal (" + startRes.status + "): " + txt);
-  }
-  const startData = await startRes.json();
-  const server = startData.server;
-  const task = startData.task;
-  if (!server || !task) throw new Error("Response start tidak lengkap.");
-  const base = "https://" + server + "/v1";
-
-  /* 2. Upload file */
-  setStatus("Mengunggah DOCX ke iLovePDF...", "info");
-  const formData = new FormData();
-  formData.append("task", task);
-  formData.append("file", docxBlob, filename);
-  const uploadRes = await fetch(base + "/upload", {
-    method: "POST",
-    headers: { "Authorization": "Bearer " + token },
-    body: formData
-  });
-  if (!uploadRes.ok) {
-    const txt = await uploadRes.text();
-    throw new Error("Upload gagal (" + uploadRes.status + "): " + txt);
-  }
-  const uploadData = await uploadRes.json();
-  if (!uploadData.files || !uploadData.files.length) {
-    throw new Error("Response upload tidak berisi daftar file.");
-  }
-  const serverFilename = uploadData.files[0].server_filename;
-
-  /* 3. Process */
-  setStatus("Mengonversi DOCX ke PDF...", "info");
-  const processRes = await fetch(base + "/process", {
-    method: "POST",
-    headers: {
-      "Authorization": "Bearer " + token,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      task: task,
-      tool: "officepdf",
-      files: [{ server_filename: serverFilename, filename: filename }]
-    })
-  });
-  if (!processRes.ok) {
-    const txt = await processRes.text();
-    throw new Error("Process gagal (" + processRes.status + "): " + txt);
-  }
-
-  /* 4. Download */
-  setStatus("Mengunduh hasil PDF...", "info");
-  const downloadRes = await fetch(base + "/download/" + task, {
-    headers: { "Authorization": "Bearer " + token }
-  });
-  if (!downloadRes.ok) {
-    const txt = await downloadRes.text();
-    throw new Error("Download PDF gagal (" + downloadRes.status + "): " + txt);
-  }
-  const pdfBlob = await downloadRes.blob();
-  if (!pdfBlob || pdfBlob.size === 0) throw new Error("Blob PDF dari iLovePDF kosong.");
-  return pdfBlob;
-}
-
-/* =====================================================================
-   TOMBOL DOWNLOAD DOCX
-   ===================================================================== */
-document.getElementById("btnDownloadDocx").addEventListener("click", async () => {
-  setStatus("Membuat file DOCX...", "info");
-  try {
-    const blob = await generateDocxBlob();
-    const filename = getBaseFilename() + ".docx";
-    const result = await downloadFile(blob, filename);
-    if (result === "saved") setStatus('DOCX berhasil disimpan: "' + filename + '"', "success");
-    else if (result === "triggered") setStatus('DOCX diunduh: "' + filename + '" - cek folder Downloads Anda.', "success");
-    else setStatus("Unduhan dibatalkan.", "info");
-  } catch (err) {
-    console.error("[DOCX] error:", err);
-    setStatus("Gagal membuat DOCX: " + (err.message || err), "error");
-    alert("Gagal membuat DOCX:\n\n" + (err.message || err));
-  }
-});
-
-/* =====================================================================
-   TOMBOL DOWNLOAD PDF (via iLovePDF)
-   ===================================================================== */
-document.getElementById("btnDownloadPdf").addEventListener("click", async () => {
-  setStatus("Membuat file PDF via iLovePDF...", "info");
-  try {
-    if (typeof window.docx === "undefined") {
-      throw new Error("Library docx belum termuat. Cek koneksi internet lalu refresh.");
-    }
-
-    /* Generate DOCX dulu */
-    setStatus("Menyiapkan DOCX...", "info");
-    const docxBlob = await generateDocxBlob();
-    const docxFilename = getBaseFilename() + ".docx";
-
-    /* Konversi via iLovePDF */
-    const pdfBlob = await convertDocxToPdfViaILovePDF(docxBlob, docxFilename);
-
-    /* Unduh PDF */
-    const pdfFilename = getBaseFilename() + ".pdf";
-    const result = await downloadFile(pdfBlob, pdfFilename);
-    if (result === "saved") setStatus('PDF berhasil disimpan: "' + pdfFilename + '"', "success");
-    else if (result === "triggered") setStatus('PDF diunduh: "' + pdfFilename + '" - cek folder Downloads Anda.', "success");
-    else setStatus("Unduhan dibatalkan.", "info");
-  } catch (err) {
-    console.error("[PDF] error:", err);
-    setStatus("Gagal membuat PDF: " + (err.message || err), "error");
-    alert("Gagal membuat PDF via iLovePDF:\n\n" + (err.message || err) +
-          "\n\nPastikan koneksi internet aktif, public key benar, dan kuota API masih tersedia.");
-  }
-});
-
-/* =====================================================================
-   INISIALISASI
-   ===================================================================== */
-window.addEventListener("DOMContentLoaded", () => {
-  const missing = [];
-  if (typeof window.docx === "undefined") missing.push("docx");
-
-  renderPreview();
-
-  if (missing.length > 0) {
-    setStatus("Peringatan: library tidak termuat: " + missing.join(", ") + ". Periksa koneksi internet lalu muat ulang.", "error");
-  } else {
-    setStatus('Template siap. Ketik kata di kolom pencarian lalu klik "Cari".', "info");
-  }
-});
+const letterConfig={font:"Times New Roman",fontSizePt:12,lineSpacing:1.5,marginCm:2.54};
+const ILOVEPDF_PUBLIC_KEY="project_public_8616db7210ee136c75c8a438a6cbeb74_nVXRO12e0a723d6acb02f57bf210b83c5f341";
+const originalUnits={date:"Jumat, 30 Januari 2026",subject:"Perihal : Lamaran Kerja",recipient1:"Kepada Yth.",recipient2:"Kepala HRD PT. Fokus Jasa Mitra",recipient3:"Gresik",salutation:"Dengan Hormat,",body1:"Berdasarkan informasi yang saya terima menyatahkan bahwa PT. Fokus Jasa Mitra membuka lowongan pekerjaan, dengan ini bermaksud untuk mengajukan permohonan kehadapan bapak/ibu pimpinan PT. Fokus Jasa Mitra untuk dapat kiranya saya diterima pada perusahaan tersebut.",body2:"Saya adalah lulusan Polieknik Negeri Malang dan selama menempuh pendidikan saya telah mempelajari dasar keterampilan yang menjadi syarat pekerjaan tersebut, seperti Maintenance kelistrikan. Saya memiliki semangat kerja yang tinggi, disiplin, serta siap belajar dan mengikuti aturan yang berlaku dilingkungan kerja, dan saya memiliki pengalaman kerja menjadi operator selama kurang lebih 8 bulan.",intro:"Saya yang bertanda tangan dibawah ini :",pd0l:"Nama",pd0v:"Rhama Ardian Syahputra",pd1l:"Tempat, Tanggal lahir",pd1v:"Lamongan, 04 Januari 2004",pd2l:"Jenis kelamin",pd2v:"Laki-Laki",pd3l:"Pendidikan terakhir",pd3v:"D3 Teknik Elektro (Politeknik Negeri Malang)",pd4l:"Alamat",pd4v:"Banjarmendalan gg sombro no 20 Lamongan",pd5l:"Nomor HP",pd5v:"08819623829",pd6l:"Email",pd6v:"rhamaardian75@gmail.com",attachmentsIntro:"Bersama ini saya lampirkan dokumen persyaratan sebagai berikut :",li0:"Curriculum Vitae (CV)",li1:"Pas foto dan Scan KTP",li2:"Scan Kartu Keluarga",li3:"Scan SKCK",li4:"Scan Ijazah",li5:"Scan Transkrip nilai",li6:"Scan Surat keterangan bebas NAPZA",closing:"Demikian permohonan ini saya sampaikan atas bantuan dan perhatian bapak/ibu saya ucapkan terima kasih",sigSalutation:"Hormat Saya,",signature:"Rhama Ardian Syahputra"};
+const structure=[{type:"p",unitId:"date",align:"left",spaced:true},{type:"p",unitId:"subject",align:"left",spaced:true},{type:"p",unitId:"recipient1",align:"left",spaced:false},{type:"p",unitId:"recipient2",align:"left",spaced:false},{type:"p",unitId:"recipient3",align:"left",spaced:true},{type:"p",unitId:"salutation",align:"left",spaced:true},{type:"p",unitId:"body1",align:"justify",spaced:true},{type:"p",unitId:"body2",align:"justify",spaced:true},{type:"p",unitId:"intro",align:"left",spaced:false},{type:"table",rows:[{labelId:"pd0l",valueId:"pd0v"},{labelId:"pd1l",valueId:"pd1v"},{labelId:"pd2l",valueId:"pd2v"},{labelId:"pd3l",valueId:"pd3v"},{labelId:"pd4l",valueId:"pd4v"},{labelId:"pd5l",valueId:"pd5v"},{labelId:"pd6l",valueId:"pd6v"}],spacedAfter:true},{type:"p",unitId:"attachmentsIntro",align:"left",spaced:false},{type:"list",itemIds:["li0","li1","li2","li3","li4","li5","li6"],spacedAfter:true},{type:"p",unitId:"closing",align:"justify",spaced:true},{type:"p",unitId:"sigSalutation",align:"left",bigSpaced:true},{type:"p",unitId:"signature",align:"left",spaced:false}];
+let units={...originalUnits};
+let lastSearchKeyword=null;
+function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function setStatus(msg,cls){const el=document.getElementById("status");el.className="status "+(cls||"info");el.textContent=msg}
+async function downloadFile(blob,filename){if(!blob||blob.size===0)throw new Error("Blob kosong atau tidak valid");if(typeof window.showSaveFilePicker==="function"){try{const handle=await window.showSaveFilePicker({suggestedName:filename});const writable=await handle.createWritable();await writable.write(blob);await writable.close();return "saved"}catch(e){if(e&&e.name==="AbortError")return "cancelled"}}const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;a.style.display="none";document.body.appendChild(a);a.click();setTimeout(()=>{try{a.remove()}catch(e){}try{URL.revokeObjectURL(url)}catch(e){}},60000);return "triggered"}
+function getBaseFilename(){const name=(units.signature||"Dokumen").trim().replace(/[\\/:*?"<>|]/g,"").replace(/\s+/g," ").trim();return "Surat Lamaran - "+(name||"Dokumen")}
+function renderPreview(){const container=document.getElementById("preview");container.innerHTML="";const page=document.createElement("div");page.className="letter-page";structure.forEach(blk=>{if(blk.type==="p"){const p=document.createElement("p");p.dataset.align=blk.align;if(blk.spaced)p.classList.add("spaced");if(blk.bigSpaced)p.classList.add("big-spaced");const span=document.createElement("span");span.dataset.unitId=blk.unitId;span.textContent=units[blk.unitId];p.appendChild(span);page.appendChild(p)}else if(blk.type==="table"){const table=document.createElement("table");table.className="personal-table";blk.rows.forEach(r=>{const tr=document.createElement("tr");const tdL=document.createElement("td");tdL.className="col-label";const sL=document.createElement("span");sL.dataset.unitId=r.labelId;sL.textContent=units[r.labelId];tdL.appendChild(sL);const tdC=document.createElement("td");tdC.className="col-colon";tdC.textContent=":";const tdV=document.createElement("td");tdV.className="col-value";const sV=document.createElement("span");sV.dataset.unitId=r.valueId;sV.textContent=units[r.valueId];tdV.appendChild(sV);tr.append(tdL,tdC,tdV);table.appendChild(tr)});page.appendChild(table);if(blk.spacedAfter){const sp=document.createElement("p");sp.style.margin="0 0 12pt 0";page.appendChild(sp)}}else if(blk.type==="list"){const ol=document.createElement("ol");ol.className="letter-list";blk.itemIds.forEach(id=>{const li=document.createElement("li");const span=document.createElement("span");span.dataset.unitId=id;span.textContent=units[id];li.appendChild(span);ol.appendChild(li)});page.appendChild(ol);if(blk.spacedAfter){const sp=document.createElement("p");sp.style.margin="0 0 12pt 0";page.appendChild(sp)}}});container.appendChild(page)}
+function findAllMatches(text,keyword){const matches=[];const t=text.toLowerCase();const k=keyword.toLowerCase();let pos=0;while((pos=t.indexOf(k,pos))!==-1){matches.push({start:pos,end:pos+keyword.length});pos+=keyword.length}return matches}
+function replaceMultipleOccurrences(text,keyword,matchIndices,newText){const sorted=[...matchIndices].sort((a,b)=>b-a);let result=text;for(const idx of sorted){const ms=findAllMatches(result,keyword);if(idx>=ms.length)continue;const m=ms[idx];result=result.slice(0,m.start)+newText+result.slice(m.end)}return result}
+function performSearch(keyword){if(!keyword||!keyword.trim())return 0;lastSearchKeyword=keyword;document.querySelectorAll("#preview mark.search-match").forEach(m=>{const p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});let total=0;document.querySelectorAll("#preview span[data-unit-id]").forEach(span=>{const uid=span.dataset.unitId;const text=span.textContent;const ms=findAllMatches(text,keyword);if(ms.length===0)return;let html="";let lastEnd=0;ms.forEach((m,idx)=>{html+=escapeHtml(text.slice(lastEnd,m.start));html+='<mark class="search-match" data-unit-id="'+uid+'" data-match-index="'+idx+'">'+escapeHtml(text.slice(m.start,m.end))+'</mark>';lastEnd=m.end});html+=escapeHtml(text.slice(lastEnd));span.innerHTML=html;total+=ms.length});updateSearchUI(total);return total}
+function updateSearchUI(count){const replaceInput=document.getElementById("replaceInput");const btnReplace=document.getElementById("btnReplace");const btnSelectAll=document.getElementById("btnSelectAll");if(count>0){replaceInput.style.display="inline-block";btnReplace.style.display="inline-flex";btnSelectAll.style.display="inline-flex";setStatus("Ditemukan "+count+' kemunculan. Klik kata yang di-stabilo untuk memilih, lalu isi pengganti dan klik "Ganti Terpilih".',"info")}else{replaceInput.style.display="none";btnReplace.style.display="none";btnSelectAll.style.display="none";setStatus(lastSearchKeyword?'Tidak ditemukan kemunculan "'+lastSearchKeyword+'".':"","info")}}
+document.getElementById("preview").addEventListener("click",e=>{const mark=e.target.closest("mark.search-match");if(!mark)return;mark.classList.toggle("selected");const n=document.querySelectorAll("mark.search-match.selected").length;if(n>0)setStatus(n+' kata dipilih. Masukkan kata pengganti lalu klik "Ganti Terpilih".',"info")});
+document.getElementById("btnSelectAll").addEventListener("click",()=>{const marks=document.querySelectorAll("mark.search-match");if(marks.length===0)return;const allSel=[...marks].every(m=>m.classList.contains("selected"));marks.forEach(m=>m.classList.toggle("selected",!allSel));const btn=document.getElementById("btnSelectAll");const textNode=[...btn.childNodes].find(n=>n.nodeType===3);if(textNode)textNode.textContent=allSel?" Pilih Semua":" Batal Pilih";const n=document.querySelectorAll("mark.search-match.selected").length;if(n>0)setStatus(n+" kata dipilih.","info")});
+document.getElementById("btnReplace").addEventListener("click",()=>{const newText=document.getElementById("replaceInput").value;if(!newText){setStatus("Masukkan kata pengganti terlebih dahulu.","error");return}if(!lastSearchKeyword){setStatus("Lakukan pencarian terlebih dahulu.","error");return}const selectedMarks=[...document.querySelectorAll("mark.search-match.selected")];if(selectedMarks.length===0){setStatus("Pilih setidaknya satu kata yang di-stabilo.","error");return}const grouped={};selectedMarks.forEach(m=>{const uid=m.dataset.unitId;const idx=parseInt(m.dataset.matchIndex,10);(grouped[uid]=grouped[uid]||[]).push(idx)});Object.entries(grouped).forEach(([uid,indices])=>{units[uid]=replaceMultipleOccurrences(units[uid],lastSearchKeyword,indices,newText)});renderPreview();performSearch(lastSearchKeyword)});
+document.getElementById("btnSearch").addEventListener("click",()=>{const kw=document.getElementById("searchInput").value.trim();if(!kw){setStatus("Masukkan kata yang ingin dicari.","error");return}try{performSearch(kw)}catch(err){setStatus("Error pencarian: "+err.message,"error")}});
+document.getElementById("searchInput").addEventListener("keypress",e=>{if(e.key==="Enter"){e.preventDefault();document.getElementById("btnSearch").click()}});
+async function generateDocxBlob(){if(typeof window.docx==="undefined")throw new Error("Library docx belum termuat. Periksa koneksi internet lalu muat ulang halaman.");const D=window.docx;const{Document,Packer,Paragraph,TextRun,AlignmentType,Table,TableRow,TableCell,WidthType,BorderStyle,TableLayoutType,VerticalAlign}=D;const F=letterConfig.font;const SZ=letterConfig.fontSizePt*2;const lineTwips=Math.round(240*letterConfig.lineSpacing);const marginTwips=Math.round(letterConfig.marginCm*567);const noBorder={style:BorderStyle.NONE,size:0,color:"auto"};const cellBorders={top:noBorder,bottom:noBorder,left:noBorder,right:noBorder};const cellMargins={top:0,bottom:0,left:0,right:0};const tableBorders={top:noBorder,bottom:noBorder,left:noBorder,right:noBorder,insideHorizontal:noBorder,insideVertical:noBorder};const colLabelW=3000;const colColonW=250;const colValueW=5776;const tableTotalW=colLabelW+colColonW+colValueW;const children=[];structure.forEach(blk=>{if(blk.type==="p"){const align=blk.align==="justify"?AlignmentType.JUSTIFIED:AlignmentType.LEFT;children.push(new Paragraph({alignment:align,spacing:{after:(blk.spaced||blk.bigSpaced)?240:120,line:lineTwips},children:[new TextRun({text:units[blk.unitId],font:F,size:SZ})]}))}else if(blk.type==="table"){const rows=blk.rows.map(r=>{const labelCell=new TableCell({width:{size:colLabelW,type:WidthType.DXA},borders:cellBorders,margins:cellMargins,verticalAlign:VerticalAlign.TOP,children:[new Paragraph({spacing:{after:0,line:lineTwips},children:[new TextRun({text:units[r.labelId],font:F,size:SZ})]})]});const colonCell=new TableCell({width:{size:colColonW,type:WidthType.DXA},borders:cellBorders,margins:cellMargins,verticalAlign:VerticalAlign.TOP,children:[new Paragraph({spacing:{after:0,line:lineTwips},children:[new TextRun({text:":",font:F,size:SZ})]})]});const valueCell=new TableCell({width:{size:colValueW,type:WidthType.DXA},borders:cellBorders,margins:cellMargins,verticalAlign:VerticalAlign.TOP,children:[new Paragraph({spacing:{after:0,line:lineTwips},children:[new TextRun({text:units[r.valueId],font:F,size:SZ})]})]});return new TableRow({cantSplit:true,children:[labelCell,colonCell,valueCell]})});children.push(new Table({width:{size:tableTotalW,type:WidthType.DXA},layout:TableLayoutType.FIXED,columnWidths:[colLabelW,colColonW,colValueW],borders:tableBorders,rows:rows}));if(blk.spacedAfter)children.push(new Paragraph({spacing:{after:0,line:lineTwips},children:[new TextRun({text:"",font:F,size:SZ})]}))}else if(blk.type==="list"){blk.itemIds.forEach((id,i)=>{children.push(new Paragraph({spacing:{after:60,line:lineTwips},indent:{left:720,hanging:360},children:[new TextRun({text:(i+1)+".\t"+units[id],font:F,size:SZ})]}))});if(blk.spacedAfter)children.push(new Paragraph({spacing:{after:0,line:lineTwips},children:[new TextRun({text:"",font:F,size:SZ})]}))}});const doc=new Document({styles:{default:{document:{run:{font:F,size:SZ}}}},sections:[{properties:{page:{margin:{top:marginTwips,right:marginTwips,bottom:marginTwips,left:marginTwips}}},children}]});try{const blob=await Packer.toBlob(doc);if(blob&&blob.size>0)return blob;throw new Error("Blob kosong dari Packer.toBlob")}catch(e){const b64=await Packer.toBase64String(doc);const byteString=atob(b64);const arr=new Uint8Array(byteString.length);for(let i=0;i<byteString.length;i++)arr[i]=byteString.charCodeAt(i);return new Blob([arr],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})}}
+async function getILovePDFToken(){setStatus("Autentikasi ke iLovePDF...","info");const res=await fetch("https://api.ilovepdf.com/v1/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({public_key:ILOVEPDF_PUBLIC_KEY})});if(!res.ok){const txt=await res.text();throw new Error("Autentikasi iLovePDF gagal ("+res.status+"): "+txt)}const data=await res.json();if(!data.token)throw new Error("Token iLovePDF tidak diterima.");return data.token}
+async function convertDocxToPdfViaILovePDF(docxBlob,filename){const token=await getILovePDFToken();setStatus("Memulai task konversi...","info");const startRes=await fetch("https://api.ilovepdf.com/v1/start/officepdf",{method:"POST",headers:{Authorization:"Bearer "+token}});if(!startRes.ok){const txt=await startRes.text();throw new Error("Start task gagal ("+startRes.status+"): "+txt)}const startData=await startRes.json();const server=startData.server;const task=startData.task;if(!server||!task)throw new Error("Response start tidak lengkap: "+JSON.stringify(startData));const base="https://"+server+"/v1";setStatus("Mengunggah DOCX ke iLovePDF...","info");const formData=new FormData();formData.append("task",task);formData.append("file",docxBlob,filename);const uploadRes=await fetch(base+"/upload",{method:"POST",headers:{Authorization:"Bearer "+token},body:formData});if(!uploadRes.ok){const txt=await uploadRes.text();throw new Error("Upload gagal ("+uploadRes.status+"): "+txt)}const uploadData=await uploadRes.json();const serverFilename=uploadData.server_filename;if(!serverFilename)throw new Error("Upload tidak mengembalikan server_filename. Respons: "+JSON.stringify(uploadData));setStatus("Mengonversi DOCX ke PDF...","info");const processRes=await fetch(base+"/process",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({task:task,tool:"officepdf",files:[{server_filename:serverFilename,filename:filename}]})});if(!processRes.ok){const txt=await processRes.text();throw new Error("Process gagal ("+processRes.status+"): "+txt)}setStatus("Mengunduh hasil PDF...","info");const downloadRes=await fetch(base+"/download/"+task,{headers:{Authorization:"Bearer "+token}});if(!downloadRes.ok){const txt=await downloadRes.text();throw new Error("Download PDF gagal ("+downloadRes.status+"): "+txt)}const pdfBlob=await downloadRes.blob();if(!pdfBlob||pdfBlob.size===0)throw new Error("Blob PDF dari iLovePDF kosong.");return pdfBlob}
+document.getElementById("btnDownloadDocx").addEventListener("click",async()=>{setStatus("Membuat file DOCX...","info");try{const blob=await generateDocxBlob();const filename=getBaseFilename()+".docx";const result=await downloadFile(blob,filename);if(result==="saved")setStatus('DOCX berhasil disimpan: "'+filename+'"',"success");else if(result==="triggered")setStatus('DOCX diunduh: "'+filename+'" - cek folder Downloads Anda.',"success");else setStatus("Unduhan dibatalkan.","info")}catch(err){setStatus("Gagal membuat DOCX: "+(err.message||err),"error");alert("Gagal membuat DOCX:\n\n"+(err.message||err))}});
+document.getElementById("btnDownloadPdf").addEventListener("click",async()=>{setStatus("Membuat file PDF via iLovePDF...","info");try{if(typeof window.docx==="undefined")throw new Error("Library docx belum termuat. Cek koneksi internet lalu refresh.");setStatus("Menyiapkan DOCX...","info");const docxBlob=await generateDocxBlob();const docxFilename=getBaseFilename()+".docx";const pdfBlob=await convertDocxToPdfViaILovePDF(docxBlob,docxFilename);const pdfFilename=getBaseFilename()+".pdf";const result=await downloadFile(pdfBlob,pdfFilename);if(result==="saved")setStatus('PDF berhasil disimpan: "'+pdfFilename+'"',"success");else if(result==="triggered")setStatus('PDF diunduh: "'+pdfFilename+'" - cek folder Downloads Anda.',"success");else setStatus("Unduhan dibatalkan.","info")}catch(err){setStatus("Gagal membuat PDF: "+(err.message||err),"error");alert("Gagal membuat PDF via iLovePDF:\n\n"+(err.message||err)+"\n\nPastikan koneksi internet aktif, public key benar, dan kuota API masih tersedia.")}});
+window.addEventListener("DOMContentLoaded",()=>{const missing=[];if(typeof window.docx==="undefined")missing.push("docx");renderPreview();if(missing.length>0)setStatus("Peringatan: library tidak termuat: "+missing.join(", ")+". Periksa koneksi internet lalu muat ulang.","error");else setStatus('Template siap. Ketik kata di kolom pencarian lalu klik "Cari".',"info")});
 </script>
 </body>
 </html>
